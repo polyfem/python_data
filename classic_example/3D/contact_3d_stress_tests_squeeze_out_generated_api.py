@@ -25,12 +25,11 @@ from _contact_3d_common import (  # noqa: E402
 
 SOURCE_JSON = CONTACT_EXAMPLES_DIR / "3D" / "stress-tests" / "squeeze-out.json"
 
-model = polyfem.model()
+model = polyfem.model(keep_volume_selections=True)
 
 body_1 = model.mesh(
     mesh=str(MESHES_DIR / "3D" / "creatures" / "alien.msh"),
     transformation=polyfem.transformation(translation=[0, -1.05, 0], rotation=[0, 0, 0], scale=[0.45]),
-    volume_selection=1,
 )
 body_1.rhs(value=[0, 9.81, 0])
 
@@ -41,7 +40,6 @@ body_2 = model.mesh(
         rotation=[-90, 0, 0],
         scale=[0.22],
     ),
-    volume_selection=2,
 )
 body_2.rhs(value=[0, 9.81, 0])
 
@@ -52,14 +50,12 @@ body_3 = model.mesh(
         rotation=[-90, 0, 0],
         scale=[0.012],
     ),
-    volume_selection=3,
 )
 body_3.rhs(value=[0, 9.81, 0])
 
 body_4 = model.mesh(
     mesh=str(MESHES_DIR / "3D" / "creatures" / "octocat.msh"),
     transformation=polyfem.transformation(translation=[0, 1.9, 0], rotation=[-90, 0, 0], scale=[0.01]),
-    volume_selection=4,
 )
 body_4.rhs(value=[0, 9.81, 0])
 
@@ -79,7 +75,14 @@ obstacle_5.obstacle_displacement(value=[0, 'max(-0.3 * t, -3.79)', 0])
 
 model.contact(enabled=True, dhat=0.001)
 model.solver(
-    linear=polyfem.linear(solver='Eigen::PardisoLDLT'),
+    linear=polyfem.linear(
+        solver=[
+            'Eigen::PardisoLDLT',
+            'Eigen::AccelerateLDLT',
+            'Eigen::CholmodSupernodalLLT',
+            'Eigen::SimplicialLDLT',
+        ],
+    ),
     nonlinear=polyfem.nonlinear(
         iterations_per_strategy=1,
         line_search=polyfem.line_search(method='RobustArmijo'),

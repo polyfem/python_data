@@ -12,10 +12,7 @@ CLASSIC_EXAMPLES_DIR = Path(__file__).resolve().parents[1]
 if str(CLASSIC_EXAMPLES_DIR) not in sys.path:
     sys.path.insert(0, str(CLASSIC_EXAMPLES_DIR))
 
-from _contact_source_loader import (  # noqa: E402
-    SourcePayloadConfig,
-    load_polyfem_config,
-)
+from _contact_source_loader import SourcePayloadConfig  # noqa: E402
 
 POLYFEM_DATA_ROOT = Path(
     os.environ.get("POLYFEM_DATA_ROOT", REPO_ROOT / "polyfem-data")

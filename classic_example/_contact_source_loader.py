@@ -1,4 +1,4 @@
-"""Load PolyFEM contact source JSON into generated-style config objects."""
+"""Load and normalize the source JSON for the classic contact examples."""
 
 from __future__ import annotations
 
@@ -6,8 +6,6 @@ import copy
 import json
 from pathlib import Path
 from typing import Any
-
-import polyfem
 
 
 class SourcePayloadConfig:
@@ -28,23 +26,10 @@ class SourcePayloadConfig:
         return copy.deepcopy(self._payload)
 
 
-def load_polyfem_config(source_json: Path) -> Any:
-    payload = load_contact_source_payload(source_json)
-    try:
-        return polyfem.config(**payload)
-    except TypeError as exc:
-        return SourcePayloadConfig(
-            payload,
-            source_json=source_json,
-            fallback_reason=str(exc),
-        )
-
-
 def load_contact_source_payload(source_json: Path) -> dict[str, Any]:
     source_json = Path(source_json).resolve()
     payload = _load_contact_source_payload(source_json)
     _resolve_mesh_paths(payload, source_json.parent)
-    _normalize_solver_fallbacks(payload)
     _normalize_generated_mesh_payloads(payload, source_json.parent)
     return payload
 
@@ -124,18 +109,6 @@ def _resolve_mesh_paths(value: Any, source_dir: Path) -> None:
                 value[key] = str((source_dir / path_value).resolve())
         for child in value.values():
             _resolve_mesh_paths(child, source_dir)
-
-
-def _normalize_solver_fallbacks(config: dict[str, Any]) -> None:
-    solver = config.get("solver")
-    if not isinstance(solver, dict):
-        return
-    linear = solver.get("linear")
-    if not isinstance(linear, dict):
-        return
-    solver_name = linear.get("solver")
-    if isinstance(solver_name, list):
-        linear["solver"] = solver_name[0]
 
 
 def _normalize_generated_mesh_payloads(config: dict[str, Any], source_dir: Path) -> None:

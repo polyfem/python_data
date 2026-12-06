@@ -25,7 +25,7 @@ from _contact_3d_common import (  # noqa: E402
 
 SOURCE_JSON = CONTACT_EXAMPLES_DIR / "3D" / "stress-tests" / "dolphin-funnel.json"
 
-model = polyfem.model()
+model = polyfem.model(keep_volume_selections=True)
 
 body_1 = model.mesh(
     mesh=str(MESHES_DIR / "3D" / "creatures" / "dolphin.msh"),
@@ -34,7 +34,6 @@ body_1 = model.mesh(
         scale=[0.008394050297],
         translation=[0.4547526249, 0.5227239301, -0.02286748313],
     ),
-    volume_selection=1,
 )
 body_1.rhs(value=[0, 0, 0])
 body_1_surface_1 = body_1.surface_box(box=[[0.97, 0, 0], [1, 1, 1]], relative=True)
@@ -56,7 +55,14 @@ body_1_surface_1.dirichlet(
 
 model.contact(enabled=True, dhat=0.001)
 model.solver(
-    linear=polyfem.linear(solver='Eigen::PardisoLDLT'),
+    linear=polyfem.linear(
+        solver=[
+            'Eigen::PardisoLDLT',
+            'Eigen::AccelerateLDLT',
+            'Eigen::CholmodSupernodalLLT',
+            'Eigen::SimplicialLDLT',
+        ],
+    ),
     nonlinear=polyfem.nonlinear(
         iterations_per_strategy=1,
         line_search=polyfem.line_search(method='RobustArmijo'),

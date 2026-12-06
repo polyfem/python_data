@@ -97,7 +97,14 @@ obstacle_5.obstacle_displacement(
 
 model.contact(enabled=True, dhat=0.001, epsv=0.004, friction_coefficient=0.5)
 model.solver(
-    linear=polyfem.linear(solver='Eigen::PardisoLDLT'),
+    linear=polyfem.linear(
+        solver=[
+            'Eigen::PardisoLDLT',
+            'Eigen::AccelerateLDLT',
+            'Eigen::CholmodSupernodalLLT',
+            'Eigen::SimplicialLDLT',
+        ],
+    ),
     nonlinear=polyfem.nonlinear(
         iterations_per_strategy=1,
         line_search=polyfem.line_search(method='RobustArmijo'),

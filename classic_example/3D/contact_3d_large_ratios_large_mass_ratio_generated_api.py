@@ -56,7 +56,14 @@ body_3.dirichlet(value=[0, 0, 0])
 
 model.contact(enabled=True, dhat=0.001, friction_coefficient=0.5)
 model.solver(
-    linear=polyfem.linear(solver='Eigen::PardisoLDLT'),
+    linear=polyfem.linear(
+        solver=[
+            'Eigen::PardisoLDLT',
+            'Eigen::AccelerateLDLT',
+            'Eigen::CholmodSupernodalLLT',
+            'Eigen::SimplicialLDLT',
+        ],
+    ),
     nonlinear=polyfem.nonlinear(
         iterations_per_strategy=1,
         line_search=polyfem.line_search(method='RobustArmijo'),
