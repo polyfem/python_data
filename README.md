@@ -11,6 +11,8 @@ git submodule update --init --recursive examples
 
 ## Layout
 
+- [Differentiable examples](differentiable_example/README.md) include PyTorch samples, optimization problems and the paper examples.
+
 - `classic_example/2D/`: 2D generated-API examples.
 - `classic_example/3D/`: 3D generated-API examples.
 

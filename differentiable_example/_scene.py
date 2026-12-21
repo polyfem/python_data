@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 import polyfem
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "differentiability-data"
+DATA_DIR = Path(__file__).resolve().parents[2] / "differentiability-data"
 OPTIMIZATIONS = DATA_DIR / "optimizations"
 
 

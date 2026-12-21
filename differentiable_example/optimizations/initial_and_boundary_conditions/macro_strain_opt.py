@@ -16,7 +16,7 @@ import torch
 
 # Direct script execution puts this file's directory on the import path.
 if __package__ in (None, ""):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 
 import polyfem.diff as diff
 from polyfempy import polyfempy as backend
