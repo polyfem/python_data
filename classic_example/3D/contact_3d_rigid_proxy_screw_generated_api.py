@@ -46,10 +46,8 @@ model.contact(
     enabled=True,
     dhat=0.0001,
     collision_mesh=polyfem.collision_mesh(
-        polyfem.collision_mesh_object1(
-            linear_map=str(CONTACT_EXAMPLES_DIR / "3D" / "rigid" / "proxy" / "screw-coarse-to-screw.hdf5"),
-            mesh=str(CONTACT_EXAMPLES_DIR / "3D" / "rigid" / "proxy" / "screw.ply"),
-        ),
+        linear_map=str(CONTACT_EXAMPLES_DIR / "3D" / "rigid" / "proxy" / "screw-coarse-to-screw.hdf5"),
+        mesh=str(CONTACT_EXAMPLES_DIR / "3D" / "rigid" / "proxy" / "screw.ply"),
     ),
 )
 model.solver(

@@ -45,12 +45,7 @@ model.mesh(
 model.contact(
     enabled=True,
     dhat=0.001,
-    collision_mesh=polyfem.collision_mesh(
-        polyfem.collision_mesh_object2(
-            max_edge_length=0.01,
-            tessellation_type='irregular',
-        ),
-    ),
+    collision_mesh=polyfem.collision_mesh(max_edge_length=0.01, tessellation_type='irregular'),
     friction_coefficient=0.2,
 )
 model.solver(
