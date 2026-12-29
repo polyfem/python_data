@@ -35,7 +35,7 @@ ball = model.mesh(
 )
 ball.material(rubber)
 ball.rhs(value=[0, 0])
-ball.velocity(polyfem.velocity_item(value=[67, 0]))
+ball.velocity(value=[67, 0])
 fixed = ball.surface_axis(axis=1, position=0.1025)
 fixed.dirichlet(value=[0, 0])
 

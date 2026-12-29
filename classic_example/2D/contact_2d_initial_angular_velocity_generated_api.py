@@ -33,7 +33,7 @@ body_1 = model.mesh(mesh=str(MESHES_DIR / "2D" / "simple" / "square.obj"))
 body_1.material(material_1)
 body_1.rhs(value=[0, 0])
 
-body_1.velocity(polyfem.velocity_item(value=['deg2rad(180) * y', '-deg2rad(180) * x']))
+body_1.velocity(value=['deg2rad(180) * y', '-deg2rad(180) * x'])
 
 model.contact(enabled=True, dhat=0.001)
 model.solver(

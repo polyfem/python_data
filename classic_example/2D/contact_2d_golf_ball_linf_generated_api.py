@@ -44,7 +44,7 @@ body_2 = model.mesh(
 body_2.material(material_2)
 body_2.rhs(value=[0, 0])
 
-body_1.velocity(polyfem.velocity_item(value=[67, 0]))
+body_1.velocity(value=[67, 0])
 
 body_2.dirichlet(value=[0, 0])
 

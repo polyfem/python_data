@@ -28,29 +28,25 @@ SOURCE_JSON = CONTACT_EXAMPLES_DIR / "3D" / "stress-tests" / "spheres_collide-P1
 model = polyfem.model()
 
 material_1 = polyfem.material_sum(
-    models=polyfem.material_models(
-        items=[
-            {
-                'type': 'NeoHookean',
-                'E': 10000.0,
-                'nu': 0.45,
-            },
-            polyfem.models_inversion_barrier(E=10000.0, nu=0.45),
-        ],
-    ),
+    models=[
+        {
+            'type': 'NeoHookean',
+            'E': 10000.0,
+            'nu': 0.45,
+        },
+        polyfem.models_inversion_barrier(E=10000.0, nu=0.45),
+    ],
     rho=1000,
 )
 material_2 = polyfem.material_sum(
-    models=polyfem.material_models(
-        items=[
-            {
-                'type': 'NeoHookean',
-                'E': 10000000.0,
-                'nu': 0.3,
-            },
-            polyfem.models_inversion_barrier(E=100000000.0, nu=0.3),
-        ],
-    ),
+    models=[
+        {
+            'type': 'NeoHookean',
+            'E': 10000000.0,
+            'nu': 0.3,
+        },
+        polyfem.models_inversion_barrier(E=100000000.0, nu=0.3),
+    ],
     rho=8000,
 )
 
@@ -68,7 +64,7 @@ body_2 = model.mesh(
 body_2.material(material_2)
 body_2.rhs(value=[0, 0, 0])
 
-body_2.velocity(polyfem.velocity_item(value=[10, 0, 0]))
+body_2.velocity(value=[10, 0, 0])
 
 model.contact(enabled=True, dhat=0.001)
 model.solver(

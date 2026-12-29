@@ -35,7 +35,7 @@ ball = model.mesh(
 )
 ball.material(rubber)
 ball.rhs(value=[0, 0, 0])
-ball.velocity(polyfem.velocity_item(value=[67, 0, 0]))
+ball.velocity(value=[67, 0, 0])
 
 wall = model.mesh(
     mesh=str(MESHES_DIR / "3D" / "simple" / "cube.msh"),
