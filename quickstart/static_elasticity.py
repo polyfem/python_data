@@ -1,31 +1,26 @@
 """Solve a small elastic square under a uniform body load."""
 
-from pathlib import Path
-from tempfile import TemporaryDirectory
+import numpy as np
 
 import polyfem
 from polyfempy import Result, solve
 
 
 def main() -> Result:
-    with TemporaryDirectory() as folder:
-        mesh = Path(folder) / "square.obj"
-        mesh.write_text(
-            "v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nv .5 .5 0\n"
-            "f 1 2 5\nf 2 3 5\nf 3 4 5\nf 4 1 5\n",
-            encoding="utf-8",
-        )
+    # Four triangles share the center vertex (index 4).
+    vertices = np.array([[0, 0], [1, 0], [1, 1], [0, 1], [0.5, 0.5]])
+    cells = np.array([[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]])
 
-        model = polyfem.model()
-        square = model.mesh(mesh=str(mesh))
-        square.material(polyfem.linear_elasticity(E=1000, nu=0.3))
-        square.dirichlet(value=[0, 0])
-        square.rhs(value=[0, -1])
-        model.solver(linear=polyfem.linear(solver="Eigen::SimplicialLDLT"))
+    model = polyfem.model()
+    square = model.mesh(vertices, cells)
+    square.material(polyfem.linear_elasticity(E=1000, nu=0.3))
+    square.dirichlet(value=[0, 0])
+    square.rhs(value=[0, -1])
+    model.solver(linear=polyfem.linear(solver="Eigen::SimplicialLDLT"))
 
-        result = solve(cfg=model.config())
-        print(f"Largest displacement component: {abs(result.sol).max():.8g}")
-        return result
+    result = solve(cfg=model.config())
+    print(f"Largest displacement component: {abs(result.sol).max():.8g}")
+    return result
 
 
 if __name__ == "__main__":
