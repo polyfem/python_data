@@ -1,96 +1,68 @@
-# PolyFEM Python Data
+# PolyFEM Python examples
 
-This repository stores runnable Python examples for `polyfem-python`.
-
-It is intended to be checked out as the `examples/` submodule inside
-`polyfem-python`:
-
-```bash
-git submodule update --init --recursive examples
-```
-
-## Layout
-
-- `quickstart/`: small examples for the public API, including a cantilever mesh.
-- `classic_example/2D/`: 2D generated-API examples.
-- `classic_example/3D/`: 3D generated-API examples.
+Install `polyfempy` from the matching `polyfem-python` checkout. Use the same
+Python environment for all commands. These files are the `examples/` submodule
+of that checkout. To fetch them, run `git submodule update --init --recursive examples`
+from the parent directory.
 
 ## Quick start
 
-Install `polyfempy` first, then run these commands from this repository:
+Run these commands from the directory containing this README. All four
+examples use `Eigen::SimplicialLDLT` and run without a `polyfem-data` checkout.
 
-```sh
-python quickstart/beam.py
-python quickstart/static_elasticity.py
-python quickstart/transient_elasticity.py
-```
+| Try this | Run | What to expect |
+| --- | --- | --- |
+| [Solve a beam](quickstart/beam.py) | `python quickstart/beam.py` | A fixed left edge and a downward load give a peak displacement component of about `0.003648 m`. |
+| [Build a square from arrays](quickstart/static_elasticity.py) | `python quickstart/static_elasticity.py` | Four triangles meet at the only free vertex. The peak component is about `0.00011235`. |
+| [Step through time](quickstart/transient_elasticity.py) | `python quickstart/transient_elasticity.py` | Five time steps of 0.01 each, with output in `results/transient_square/`. |
+| [Combine two meshes](quickstart/mixed_meshes.py) | `python quickstart/mixed_meshes.py` | Three volume IDs and a saved model in `results/mixed-*/`. The script reloads the JSON and compares both solutions. |
 
-The beam example uses the small `beam.obj` file beside the script. It models
-a 1 m x 0.2 m elastic beam with a fixed left end and a downward body force.
-It prints a largest displacement component of about `0.003648 m`.
-Keep `beam.py` and `beam.obj` together when copying the example elsewhere.
-The mesh has 297 vertices and 512 triangles on a regular rectangular grid.
+Keep [beam.obj](quickstart/beam.obj) next to the beam and mixed scripts.
+It describes a 1 m by 0.2 m beam with 297 vertices and 512 triangles.
+Try doubling `E` in `beam.py`. With the load unchanged, the displacement
+should drop by half.
 
-The other two examples create a small square mesh. All three use
-`Eigen::SimplicialLDLT`, which does not require Pardiso, and need no
-`polyfem-data` checkout. The transient example runs five time steps and writes
-to `results/transient_square`.
+In `mixed_meshes.py`, the beam comes from that file and the square comes
+from NumPy arrays. Both start with one material. Calling `left.material(...)`
+changes only the left half of the beam. To see how it works, open the saved
+`model.json` and match each `volume_selection` ID to its entry in `materials`.
+Keep the adjacent `model_meshes/` directory when moving the JSON.
 
 ## Classic example dependencies
 
-These examples import:
+The 93 scripts in `classic_example/2D/` and `classic_example/3D/` build models
+in Python. Each script names its reference input in `SOURCE_JSON` and uses
+assets from `polyfem-data/contact`. Several bodies with the same constant load
+can share one `rhs` vector in the generated JSON.
 
-```python
-import polyfem
-from polyfempy import solve
-```
-
-The 93 classic examples build configurations in Python and use assets from
-`polyfem-data/contact`. Each example names its reference JSON in `SOURCE_JSON`;
-a few schema compatibility fallbacks also read that JSON.
-
-The examples set the RHS on each deformable body or mesh array. When all bodies
-receive the same constant vector, the generated JSON uses the reference model's
-single RHS vector and keeps its volume tags.
-
-By default, the helper scripts look for a sibling `polyfem-data` checkout:
-
-- inside `polyfem-python/examples`, this resolves to `polyfem-python/polyfem-data`;
-- in a standalone `python_data` checkout, this resolves to `polyfem-data` next
-  to `python_data`.
-
-To use a different location, set:
+The scripts look for `polyfem-data` next to this repository. In a recursive
+`polyfem-python` checkout, `examples` and `polyfem-data` are siblings.
+To use a different data directory, set `POLYFEM_DATA_ROOT` in your shell.
 
 ```bash
 export POLYFEM_DATA_ROOT=/path/to/polyfem-data
 ```
 
-On PowerShell:
+In PowerShell, use the following command.
 
 ```powershell
 $env:POLYFEM_DATA_ROOT = "C:\path\to\polyfem-data"
 ```
 
-## Run
+## Run a classic example
 
-First generate and install the parent `polyfem-python` package according to its
-`BUILD.md`, then use that same Python environment here. Cloning this repository
-does not install the compiled solver. Start with the small square self-check
-in the parent's `INSTALL.md` or the README's cantilever beam before running
-these larger reference models.
+The scripts include `Eigen::SimplicialLDLT` as a portable solver option.
+Most also list Pardiso among their preferences. Running a script directly
+uses its full model settings. The parent regression checks use a portable
+solver and can shorten the run according to `tests.time_steps`.
 
-Most cases explicitly select `Eigen::PardisoLDLT`, which requires a backend build
-with that solver available. The parent's regression diagnostic substitutes a
-portable solver and follows the reference `tests.time_steps`; it is not identical
-to running a full example directly.
-
-From this repository root:
+From this directory, run the golf ball example with
 
 ```bash
 python classic_example/2D/contact_2d_golf_ball_generated_api.py
 ```
 
-From the parent `polyfem-python` repository root:
+From the parent checkout, use the longer path.
 
 ```bash
 python examples/classic_example/2D/contact_2d_golf_ball_generated_api.py
