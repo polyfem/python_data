@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import polyfem
-from polyfempy.runtime import solve
+from polyfempy import solve
 
 EXAMPLE_DIR = Path(__file__).resolve().parent
 if str(EXAMPLE_DIR) not in sys.path:
